@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="welcome-section">
+        <h2>Welcome, {{ user_name }}!</h2>
+        <p>Upload your resume and compare against job requirements</p>
+    </div>
+    
+    <div class="card">
+        <h3>Resume Analyzer</h3>
+        <form method="POST" enctype="multipart/form-data" action="/analyze">
+            <div class="form-group">
+                <label>Select Job Role *</label>
+                <select name="role" required>
+                    <option value="">-- Choose a position --</option>
+                    {% for job in jobs %}
+                        <option value="{{ job }}">{{ job }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Resume Text</label>
+                <textarea name="resume" placeholder="Paste your resume text here..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>OR Upload Resume File</label>
+                <input type="file" name="file" accept=".pdf,.docx,.txt">
+                <p class="file-help">Supported formats: PDF, DOCX, TXT</p>
+            </div>
+            
+            <button type="submit">Analyze Resume</button>
+        </form>
+    </div>
+    
+    <div class="button-group">
+        <a href="/history" class="button-link">View History</a>
+        <a href="/logout" class="button-link logout-btn">Logout</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="welcome-section">
+        <h2>Your History</h2>
+        <p>View all your previous resume analyses</p>
+    </div>
+    
+    {% if reports %}
+        {% for report in reports %}
+        <div class="card">
+            <div class="history-header">
+                <p class="resume-preview"><strong>Resume Preview:</strong> {{ report.resume_text[:150] }}...</p>
+                <p class="analysis-date">Analyzed on: {{ report.created_at.strftime('%Y-%m-%d %H:%M') if report.created_at else 'Recently' }}</p>
+            </div>
+            
+            <hr>
+            
+            {% set result = report.result_data %}
+            
+            <div class="result-section">
+                <h3>Skills</h3>
+                <ul>
+                    {% for skill in result.get("skills", []) %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="result-section">
+                <h3>Missing Skills</h3>
+                <ul>
+                    {% for skill in result.get("missing_skills", []) %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="result-section">
+                <h3>Roadmap</h3>
+                <ul>
+                    {% for item in result.get("roadmap", []) %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="result-section">
+                <h3>Interview Questions</h3>
+                <ul>
+                    {% for question in result.get("interview_questions", []) %}
+                        <li>{{ question }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card empty-state">
+            <p>No analyses yet. <a href="/dashboard">Analyze your first resume</a></p>
+        </div>
+    {% endif %}
+    
+    <div class="button-group">
+        <a href="/dashboard" class="button-link">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

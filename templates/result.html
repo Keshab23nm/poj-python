@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="welcome-section">
+        <h2>Resume Analysis Results</h2>
+        <p>{{ result.job_role }} - {{ result.description }}</p>
+    </div>
+    
+    <!-- Match Score Card -->
+    <div class="card score-card">
+        <h3>Match Score</h3>
+        <div class="match-meter">
+            <div class="match-bar" style="width: {{ result.match_percentage }}%">
+                <span class="match-percentage">{{ result.match_percentage }}%</span>
+            </div>
+        </div>
+        <p class="match-text">Your resume matches {{ result.match_percentage }}% of required skills</p>
+    </div>
+    
+    <!-- Required Skills -->
+    <div class="card">
+        <h3>Required Skills</h3>
+        <div class="skills-grid">
+            <div class="skill-section">
+                <h4>✅ Skills Found ({{ result.required_skills.found|length }})</h4>
+                {% if result.required_skills.found %}
+                    <ul class="skill-list">
+                        {% for skill in result.required_skills.found %}
+                            <li class="skill-found">{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="no-skills">None found yet</p>
+                {% endif %}
+            </div>
+            
+            <div class="skill-section">
+                <h4>❌ Missing Skills ({{ result.required_skills.missing|length }})</h4>
+                {% if result.required_skills.missing %}
+                    <ul class="skill-list">
+                        {% for skill in result.required_skills.missing %}
+                            <li class="skill-missing">{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="no-skills">You have all required skills!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Preferred Skills -->
+    <div class="card">
+        <h3>Preferred Skills</h3>
+        <div class="skills-grid">
+            <div class="skill-section">
+                <h4>✅ Skills Found ({{ result.preferred_skills.found|length }})</h4>
+                {% if result.preferred_skills.found %}
+                    <ul class="skill-list">
+                        {% for skill in result.preferred_skills.found %}
+                            <li class="skill-found">{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="no-skills">None found yet</p>
+                {% endif %}
+            </div>
+            
+            <div class="skill-section">
+                <h4>🎯 Good to Have ({{ result.preferred_skills.missing|length }})</h4>
+                {% if result.preferred_skills.missing %}
+                    <ul class="skill-list">
+                        {% for skill in result.preferred_skills.missing %}
+                            <li class="skill-preferred">{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="no-skills">Great! You have the preferred skills too</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recommendations -->
+    {% if result.recommendations %}
+    <div class="card">
+        <h3>Learning Roadmap</h3>
+        {% for rec in result.recommendations %}
+            <div class="recommendation">
+                <div class="rec-header">
+                    <span class="rec-skill">{{ rec.skill }}</span>
+                    <span class="rec-priority priority-{{ rec.priority|lower }}">{{ rec.priority }}</span>
+                </div>
+                <p class="rec-reason">{{ rec.reason }}</p>
+                <p class="rec-resource">💡 {{ rec.resources }}</p>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <!-- All Found Skills -->
+    <div class="card">
+        <h3>All Skills Detected in Your Resume</h3>
+        <div class="all-skills">
+            {% if result.all_found_skills %}
+                {% for skill in result.all_found_skills %}
+                    <span class="skill-tag">{{ skill }}</span>
+                {% endfor %}
+            {% else %}
+                <p>No recognized skills found. Try adding more technical skills to your resume.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="button-group">
+        <a href="/dashboard" class="button-link">Analyze Another</a>
+        <a href="/history" class="button-link">View History</a>
+    </div>
+</div>
+{% endblock %}
